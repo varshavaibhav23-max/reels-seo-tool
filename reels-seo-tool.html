@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free AI Reels & YouTube Shorts Title, Tag, Description & Script Generator</title>
+  <meta name="description" content="Upload a product photo or enter its name to instantly generate viral Instagram Reels & YouTube Shorts scripts, SEO titles, descriptions, tags, and trending hashtags for free." />
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+    header {
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 14px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #38bdf8;
+    }
+    header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .nav-links {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+    }
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav-links a:hover { color: #38bdf8; }
+    .wrapper {
+      max-width: 780px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .tool-card, .info-card {
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      margin-bottom: 24px;
+    }
+    .info-card h2 {
+      color: #38bdf8;
+      font-size: 18px;
+      margin-top: 0;
+    }
+    .info-card h3 {
+      color: #e2e8f0;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .info-card p, .info-card li {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 12px 0 6px;
+      color: #e2e8f0;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 14px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+    .upload-area {
+      border: 2px dashed #38bdf8;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      background: #0f172a;
+    }
+    .upload-area input[type="file"] {
+      border: none;
+      background: transparent;
+      padding: 4px;
+      cursor: pointer;
+    }
+    #preview {
+      max-width: 100%;
+      max-height: 220px;
+      margin-top: 12px;
+      border-radius: 8px;
+      display: none;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .row { grid-template-columns: 1fr; }
+    }
+    button.gen-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.gen-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .error {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #450a0a;
+      border: 1px solid #991b1b;
+      color: #fecaca;
+      font-size: 13px;
+      display: none;
+    }
+    .output-box { margin-top: 22px; display: none; }
+    .out-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .out-card.highlight { border-color: #6366f1; }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .card-header span {
+      font-size: 13px;
+      font-weight: 700;
+      color: #38bdf8;
+      text-transform: uppercase;
+    }
+    .copy-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #475569; }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      font-family: inherit;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: #94a3b8;
+      border-top: 1px solid #334155;
+      margin-top: 30px;
+    }
+    footer a {
+      color: #38bdf8;
+      text-decoration: none;
+      margin: 0 8px;
+      cursor: pointer;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-content {
+      background: #1e293b;
+      max-width: 600px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 22px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+    }
+    .close-btn {
+      float: right;
+      background: #334155;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI Reels & YouTube Shorts SEO Generator</h1>
+    <p>Generate Viral Scripts, Titles, Descriptions, Tags & Hashtags from Product Photos</p>
+    <div class="nav-links">
+      <a href="#tool">Tool</a>
+      <a href="#how-to-use">How to Use</a>
+      <a href="#faq">FAQ</a>
+      <a onclick="openModal('about')">About</a>
+      <a onclick="openModal('contact')">Contact</a>
+      <a onclick="openModal('privacy')">Privacy Policy</a>
+      <a onclick="openModal('terms')">Terms</a>
+    </div>
+  </header>
+
+  <div class="wrapper">
+    <!-- Main Tool -->
+    <div class="tool-card" id="tool">
+      <label>Upload Product Photo (Optional — best for auto-detecting color & style)</label>
+      <div class="upload-area">
+        <input type="file" id="productImage" accept="image/*" onchange="previewImage(event)" />
+        <br />
+        <img id="preview" alt="Product Preview" />
+      </div>
+
+      <label>Product Name (Optional if photo is uploaded)</label>
+      <input type="text" id="productName" placeholder="e.g. Blue Denim Jacket with White Fur Collar" />
+
+      <div class="row">
+        <div>
+          <label>Price (₹)</label>
+          <input type="number" id="price" placeholder="e.g. 291" />
+        </div>
+        <div>
+          <label>Category</label>
+          <select id="category">
+            <option value="Kurti / Ethnic Wear">Kurti / Ethnic Wear</option>
+            <option value="Winter Wear / Jacket / Sweater">Winter Wear / Jacket / Sweater</option>
+            <option value="Saree">Saree</option>
+            <option value="Jewelry / Bridal Set">Jewelry / Bridal Set</option>
+            <option value="Cosmetics / Skincare">Cosmetics / Skincare</option>
+            <option value="Other / Utility Item">Other / Utility Item</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Platform / Store Name</label>
+          <input type="text" id="store" value="Meesho" />
+        </div>
+        <div>
+          <label>Language Style</label>
+          <select id="langStyle">
+            <option value="Hinglish (Hindi + English mix, catchy)">Hinglish (Catchy)</option>
+            <option value="Simple English">Simple English</option>
+            <option value="Hindi">Hindi</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Video Script Length</label>
+          <select id="scriptLength">
+            <option value="15-20 seconds (45-60 words, fast and crisp)">15–20 Seconds (Fast & Crisp)</option>
+            <option value="25-30 seconds (70-90 words, engaging review)">25–30 Seconds (Detailed Review)</option>
+          </select>
+        </div>
+        <div>
+          <label>Call To Action (CTA)</label>
+          <input type="text" id="cta" value="Comment 'LINK' and I will DM you the product link!" />
+        </div>
+      </div>
+
+      <button class="gen-btn" id="genBtn" onclick="generateWithAI()">Generate Script + Viral SEO</button>
+      <div class="error" id="errorBox"></div>
+
+      <div class="output-box" id="outputBox">
+        <div class="out-card highlight">
+          <div class="card-header">
+            <span>Reels / Shorts Video Script</span>
+            <button class="copy-btn" onclick="copyText('outScript', this)">Copy</button>
+          </div>
+          <pre id="outScript"></pre>
+        </div>
+
+        <div class="out-card">
+          <div class="card-header">
+            <span>Viral Titles</span>
+            <button class="copy-btn" onclick="copyText('outTitle', this)">Copy</button>
+          </div>
+          <pre id="outTitle"></pre>
+        </div>
+
+        <div class="out-card">
+          <div class="card-header">
+            <span>SEO Description</span>
+            <button class="copy-btn" onclick="copyText('outDesc', this)">Copy</button>
+          </div>
+          <pre id="outDesc"></pre>
+        </div>
+
+        <div class="out-card">
+          <div class="card-header">
+            <span>YouTube Tags (Comma Separated)</span>
+            <button class="copy-btn" onclick="copyText('outTags', this)">Copy</button>
+          </div>
+          <pre id="outTags"></pre>
+        </div>
+
+        <div class="out-card">
+          <div class="card-header">
+            <span>Trending Hashtags</span>
+            <button class="copy-btn" onclick="copyText('outHash', this)">Copy</button>
+          </div>
+          <pre id="outHash"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Helpful Content for SEO & AdSense Approval -->
+    <div class="info-card" id="how-to-use">
+      <h2>How to Use This AI SEO & Script Generator</h2>
+      <p>Creating daily Instagram Reels, YouTube Shorts, and affiliate product review videos takes time. This free tool helps Indian creators and e-commerce resellers write engaging content in seconds.</p>
+      <ol>
+        <li><strong>Upload a Product Photo (Optional):</strong> Clear photos help the AI identify exact colors, fabric, and design elements automatically.</li>
+        <li><strong>Add Product Name & Price:</strong> Enter the item name, approximate price in ₹, and select the right category.</li>
+        <li><strong>Choose Script Length & Language:</strong> Pick between Hinglish, Hindi, or English and select either a crisp 15–20 second script or a 25–30 second review script.</li>
+        <li><strong>Copy & Post:</strong> Click generate and use the one-click Copy buttons to paste your script, titles, description, tags, and hashtags directly into YouTube Studio or Instagram.</li>
+      </ol>
+    </div>
+
+    <div class="info-card" id="faq">
+      <h2>Frequently Asked Questions (FAQ)</h2>
+      <h3>Is this tool completely free to use?</h3>
+      <p>Yes, you can generate viral titles, descriptions, tags, hashtags, and short video scripts for free directly from your browser.</p>
+      <h3>Are uploaded product photos stored?</h3>
+      <p>No. Photos are only sent securely to generate your text output and are never saved on our servers.</p>
+      <h3>Which platforms does this support?</h3>
+      <p>The generated SEO tags, descriptions, hashtags, and scripts are optimized for YouTube Shorts, Instagram Reels, Meesho, Amazon, and Flipkart product reviews.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 AI Reels SEO Generator. All rights reserved.</p>
+    <div>
+      <a onclick="openModal('about')">About Us</a> |
+      <a onclick="openModal('contact')">Contact Us</a> |
+      <a onclick="openModal('privacy')">Privacy Policy</a> |
+      <a onclick="openModal('terms')">Terms of Service</a>
+    </div>
+  </footer>
+
+  <!-- Legal / Policy Modal -->
+  <div class="modal" id="infoModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">Close</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    let base64Image = null;
+    let imageMimeType = null;
+
+    function previewImage(event) {
+      const file = event.target.files[0];
+      const preview = document.getElementById('preview');
+      if (!file) {
+        base64Image = null;
+        imageMimeType = null;
+        preview.style.display = 'none';
+        return;
+      }
+      imageMimeType = file.type;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        preview.src = e.target.result;
+        preview.style.display = 'inline-block';
+        base64Image = e.target.result.split(',')[1];
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function generateWithAI() {
+      const name = document.getElementById('productName').value.trim();
+      const price = document.getElementById('price').value.trim();
+      const category = document.getElementById('category').value;
+      const store = document.getElementById('store').value.trim() || 'Meesho';
+      const langStyle = document.getElementById('langStyle').value;
+      const scriptLength = document.getElementById('scriptLength').value;
+      const cta = document.getElementById('cta').value.trim();
+
+      const btn = document.getElementById('genBtn');
+      const errorBox = document.getElementById('errorBox');
+      const outputBox = document.getElementById('outputBox');
+
+      errorBox.style.display = 'none';
+      if (!name && !base64Image) {
+        errorBox.textContent = 'Please upload a product photo or enter a product name.';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Generating script & SEO...';
+
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, price, category, store, langStyle, scriptLength, cta, base64Image, imageMimeType })
+        });
+
+        const parsed = await res.json();
+        if (!res.ok) throw new Error(parsed.error || 'Failed to generate content.');
+
+        document.getElementById('outScript').textContent = parsed.script || '';
+        document.getElementById('outTitle').textContent = parsed.titles || '';
+        document.getElementById('outDesc').textContent = parsed.description || '';
+        document.getElementById('outTags').textContent = parsed.tags || '';
+        document.getElementById('outHash').textContent = parsed.hashtags || '';
+        outputBox.style.display = 'block';
+      } catch (err) {
+        errorBox.textContent = 'Error: ' + err.message;
+        errorBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Generate Script + Viral SEO';
+      }
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = old, 1500);
+      });
+    }
+
+    const modalTexts = {
+      about: `<h2>About Us</h2><p>AI Reels & YouTube Shorts SEO Generator is a free creator utility built to help Indian product reviewers, resellers, and small businesses quickly produce engaging short-video scripts, titles, descriptions, tags, and hashtags.</p>`,
+      contact: `<h2>Contact Us</h2><p>For questions, feedback, or support, please email us at: <strong>varshavaibhav23@gmail.com</strong></p><p>Location: Tarapur, Munger, Bihar, India</p>`,
+      privacy: `<h2>Privacy Policy</h2><p>We respect your privacy. Product images and text inputs submitted to this tool are processed in real time solely to generate your requested SEO content and are not permanently stored on our servers.</p><p>We may use third-party advertising services such as Google AdSense, which use cookies to serve ads based on your prior visits to this or other websites. You may opt out of personalized advertising by visiting Google Ad Settings.</p>`,
+      terms: `<h2>Terms of Service</h2><p>This tool is provided for informational and creative assistance purposes. Users are responsible for reviewing and editing generated content before publishing on YouTube, Instagram, or other platforms. We do not guarantee specific views, sales, or search rankings.</p>`
+    };
+
+    function openModal(type) {
+      document.getElementById('modalBody').innerHTML = modalTexts[type];
+      document.getElementById('infoModal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('infoModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
