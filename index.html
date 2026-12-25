@@ -391,7 +391,7 @@
     let base64Image = null;
     let imageMimeType = null;
 
-    function previewImage(event) {function previewImage(event) {
+    function previewImage(event) {
       const file = event.target.files[0];
       const preview = document.getElementById('preview');
       if (!file) {
@@ -420,7 +420,7 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
 
-          // Image ko JPEG mein compress karega taaki size 4.5MB se bahut chhota rahe
+          // Image ko JPEG mein compress karega taaki Vercel 4.5MB limit ka error kabhi na aaye
           const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
           preview.src = compressedDataUrl;
           preview.style.display = 'inline-block';
@@ -429,17 +429,6 @@
           base64Image = compressedDataUrl.split(',')[1];
         };
         img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-      
-      }
-      imageMimeType = file.type;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        preview.src = e.target.result;
-        preview.style.display = 'inline-block';
-        base64Image = e.target.result.split(',')[1];
       };
       reader.readAsDataURL(file);
     }
