@@ -1,6 +1,23 @@
+const ALLOWED_ORIGINS = new Set([
+  'https://seo.toolmitrain.in',
+  'https://toolmitrain.in'
+]);
+
 export default async function handler(req, res) {
+  const origin = req.headers?.origin || '';
+  if (ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+  }
+  res.setHeader('Vary', 'Origin');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(204).end();
+  }
+
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Only POST requests allowed' });
+    return res.status(405).json({ error: 'Only POST requests allowed.' });
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
@@ -9,10 +26,22 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { name, price, category, store, langStyle, scriptLength, cta, base64Image, imageMimeType } = req.body;
+    let body = req.body;
+    if (typeof body === 'string') {
+      try {
+        body = JSON.parse(body);
+      } catch {
+        return res.status(400).json({ error: 'Invalid JSON request body.' });
+      }
+    }
+    if (!body || typeof body !== 'object') {
+      return res.status(400).json({ error: 'Request body is required.' });
+    }
+
+    const { name, price, category, store, langStyle, scriptLength, cta, base64Image, imageMimeType } = body;
 
     if (!name && !base64Image) {
-      return res.status(400).json({ error: 'Product name ya photo zaroori hai.' });
+      return res.status(400).json({ error: 'Please provide a product name or upload a product photo.' });
     }
 
     const prompt = `You are a viral social media SEO expert and short-video scriptwriter for Indian Instagram Reels and YouTube Shorts product reviews.
@@ -65,8 +94,14 @@ Return ONLY valid JSON with these exact keys (no markdown backticks):
       return res.status(apiRes.status).json({ error: data.error?.message || 'Gemini API error' });
     }
 
-    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-    const parsed = JSON.parse(rawText);
+    const rawText = (data.candidates?.[0]?.content?.parts?.[0]?.text || '{}').trim();
+    const cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+    let parsed;
+    try {
+      parsed = JSON.parse(cleaned);
+    } catch {
+      return res.status(502).json({ error: 'Model returned malformed JSON. Please try again.' });
+    }
     return res.status(200).json(parsed);
   } catch (err) {
     return res.status(500).json({ error: err.message || 'Internal server error' });
