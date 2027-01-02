@@ -670,7 +670,10 @@
       btn.textContent = 'Generating script & SEO...';
 
       try {
-        const res = await fetch('/api/generate', {
+        const apiEndpoint = window.location.hostname === 'seo.toolmitrain.in'
+          ? 'https://reels-seo-toolhtml.vercel.app/api/generate'
+          : '/api/generate';
+        const res = await fetch(apiEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, price, category, store, langStyle, scriptLength, cta, base64Image, imageMimeType })
@@ -678,7 +681,7 @@
 
         const contentType = res.headers.get('content-type') || '';
         if (!contentType.includes('application/json')) {
-          throw new Error('The AI backend endpoint (/api/generate) is not available on static GitHub Pages. Connect this repository to Vercel or Cloudflare Functions with GEMINI_API_KEY configured.');
+          throw new Error('The AI backend endpoint is temporarily unavailable. Please try again in a moment.');
         }
         const parsed = await res.json();
         if (!res.ok) throw new Error(parsed.error || 'Failed to generate content.');
