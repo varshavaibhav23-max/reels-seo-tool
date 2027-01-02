@@ -18,3 +18,7 @@ Generate engaging Instagram Reels and YouTube Shorts scripts, SEO-friendly title
 - [Image Cropper (9:16 for Reels & Shorts)](https://toolmitrain.in/tools/image-cropper.html)
 - [Image Compressor](https://toolmitrain.in/tools/image-compressor.html)
 - [Meta Tag Generator](https://toolmitrain.in/tools/meta-tag-generator.html)
+
+## Follow Toolora
+
+- [Instagram (@too_lora)](https://www.instagram.com/too_lora/)
